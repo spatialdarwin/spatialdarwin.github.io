@@ -247,7 +247,7 @@ a:hover { color: var(--accent-dark); }
 
 .main-findings > li + li { margin-top: 74px; padding-top: 53px; }
 .main-findings h3 { max-width: 890px; margin-bottom: 17px; font-size: clamp(25px, 3vw, 36px); font-weight: 600; }
-.main-findings h3::before { font: 700 12px ui-monospace, SFMono-Regular, Menlo, monospace; vertical-align: middle; }
+.main-findings h3::before { font: 700 17px ui-monospace, SFMono-Regular, Menlo, monospace; vertical-align: middle; }
 .main-findings > li > p:not(.fineprint) { max-width: 840px; }
 .gain-plot { border-radius: 10px; background: white; }
 .plot-legend { color: var(--muted); }
@@ -313,6 +313,13 @@ a:hover { color: var(--accent-dark); }
 
 @media (min-width: 1051px) {
   .alt-media-label { font-size: clamp(9px, .8vw, 11px); }
+  .alt-hero > .story-teaser {
+    /* Keep a 16px viewport gutter while growing toward the full desktop size. */
+    --teaser-extra: clamp(0px, min(20vw - 210px, max(32px, 100vw - 1272px)), 80px);
+    align-self: end;
+    width: calc(100% + var(--teaser-extra));
+    margin-left: calc(var(--teaser-extra) / -2);
+  }
 }
 @media (max-width: 1050px) {
   .alt-hero { grid-template-columns: 1fr; gap: 62px; max-width: 760px; }
