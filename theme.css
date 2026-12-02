@@ -204,12 +204,12 @@ a:hover { color: var(--accent-dark); }
 .framework-cell small { display: block; margin-bottom: 6px; color: #646a6d; font: 700 10px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .03em; text-transform: uppercase; }
 .framework-cell small i { text-transform: none; }
 .framework-cell strong { display: block; color: var(--ink); font-size: 14px; font-weight: 670; letter-spacing: -.025em; line-height: 1.3; }
-.framework-snowflake { color: #286c9c; }
+.framework-snowflake { color: #2874a6; }
 .framework-cell p { margin: 5px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
 .framework-cell i { white-space: nowrap; font-weight: 500; }
-.framework-cell-editable { border-color: #cbd4d8; background: #edf2f4; }
-.framework-cell-fixed { border-color: #d4d7da; background: #f2f3f4; }
-.framework-cell-heldout { border-color: #dcd9d3; background: #f6f5f2; }
+.framework-cell-editable { border-color: #506557; background: #eff4f0; }
+.framework-cell-fixed { border-color: #7a7f83; background: #f1f2f4; }
+.framework-cell-heldout { border-color: #6f6b63; background: #f5f4f1; }
 .framework-stack > .framework-cell:not(:last-child)::after { content: "↓"; position: absolute; bottom: -27px; left: calc(50% - 6px); color: #727a7e; font-size: 21px; font-weight: 300; line-height: 1; }
 .framework-loop { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "train train" "current policy" "evolver pass" "workspace workspace"; gap: 22px 16px; padding: 15px; border: 1px solid #e5e7e8; border-radius: 12px; background: #fafbfb; }
 .framework-loop .framework-cell { padding: 12px; }
@@ -230,9 +230,10 @@ a:hover { color: var(--accent-dark); }
 .framework-export { margin: 0 0 12px; color: #575e62; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
 .framework-boundary { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e1e1e1; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .framework-legend { margin-top: 26px; padding-top: 17px; border-color: #ededed; }
-.framework-legend .framework-key-editable { border-color: #cbd4d8; background: #edf2f4; }
-.framework-legend .framework-key-fixed { border-color: #d4d7da; background: #f2f3f4; }
-.framework-legend .framework-key-heldout { border-color: #dcd9d3; background: #f6f5f2; }
+.framework-legend i { width: 18px; height: 18px; border-width: 3px; border-radius: 3px; }
+.framework-legend .framework-key-editable { border-color: #506557; background: #cbd4cd; }
+.framework-legend .framework-key-fixed { border-color: #7a7f83; background: #d7d9db; }
+.framework-legend .framework-key-heldout { border-color: #6f6b63; background: #d8d6d2; }
 .framework-settings { margin-top: 68px; padding-top: 40px; }
 .framework-settings .section-heading h2 { margin: 0 0 6px; font-size: clamp(28px, 3vw, 38px); }
 .framework-settings .section-heading p { max-width: none; font-size: 13px; }
