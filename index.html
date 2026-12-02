@@ -3,7 +3,479 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Coming soon</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="SpatialDarwin: Harness Evolution for Spatial Reasoning. A frozen vision-language model, an evolving harness, and held-out results across spatial reasoning tasks.">
+  <title>SpatialDarwin — Harness Evolution for Spatial Reasoning</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="script.js" defer></script>
+  <script src="spatialdarwin-demo.js" defer></script>
 </head>
-<body>Coming soon</body>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="header-brand" href="#top">Adobe <span>/ SpatialDarwin</span></a>
+      <nav class="alt-header-nav" aria-label="Page sections"><a href="#method">Framework</a><a href="#results">Findings</a><a href="#analysis">Analysis</a><a href="#in-action">In action</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="alt-hero">
+    <section class="paper-header wrap" aria-labelledby="paper-title">
+      <h1 id="paper-title">SpatialDarwin<span>Harness Evolution for Spatial Reasoning</span></h1>
+      <div class="authors" aria-label="Authors">
+        <span>Shwetha Ram</span>
+        <span>Fabian Caba Heilbron</span>
+        <span>Pankaj Nathani</span>
+      </div>
+      <p class="affiliations">Adobe</p>
+      <p class="paper-summary">In <strong>SpatialDarwin</strong>, a coding agent evolver autonomously evolves the spatial reasoning <strong>harness</strong>—prompts, tools, and workflows—around a <strong>frozen VLM policy</strong>.</p>
+      <div class="publication-links" aria-label="Publication links coming soon">
+        <a class="publication-link" role="link" aria-disabled="true" aria-label="Paper, arXiv link coming soon"><img src="assets/arxiv-simpleicons.svg" alt="" aria-hidden="true">Paper</a>
+        <a class="publication-link" role="link" aria-disabled="true" aria-label="PDF, arXiv link coming soon"><img src="assets/pdf-vscode-icons.svg" alt="" aria-hidden="true">PDF</a>
+        <a class="publication-link" role="link" aria-disabled="true" aria-label="BibTeX citation coming soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M10 4C6 6 4 9 4 14v4h7v-7H8c.3-2 1.2-3.7 3-5L10 4Zm10 0c-4 2-6 5-6 10v4h7v-7h-3c.3-2 1.2-3.7 3-5l-1-2Z"/></svg>BibTeX</a>
+      </div>
+      <p class="publication-note">arXiv links and citation coming soon.</p>
+      <div class="alt-hero-links"><a href="#in-action">Try an example <span aria-hidden="true">↘</span></a><a href="#results">See the findings <span aria-hidden="true">↘</span></a></div>
+    </section>
+
+    <section class="story-teaser wrap" id="teaser" aria-label="SpatialDarwin teaser">
+      <p class="alt-media-label">A case study · Which is taller: the tissue box or the white ceramic cup?</p>
+      <div class="story-frame">
+        <video id="story-video" controls muted loop playsinline preload="metadata"
+          poster="assets/spatialdarwin-neutral-fig1-poster.webp"
+          aria-label="SpatialDarwin: tissue box and cup, seed error, evolved guidance, and corrected answer">
+          <source src="assets/spatialdarwin-neutral-fig1.mp4" type="video/mp4">
+          <a href="assets/spatialdarwin-neutral-fig1.gif">View the looping animation</a>
+        </video>
+      </div>
+      <div class="story-controls">
+        <div class="story-steps" role="group" aria-label="Jump to animation scene">
+          <button type="button" class="story-step" data-time="0" aria-current="true"><small>00:00</small>1. Question</button>
+          <button type="button" class="story-step" data-time="4"><small>00:04</small>2. Seed harness</button>
+          <button type="button" class="story-step" data-time="8.5"><small>00:09</small>3. What evolves</button>
+          <button type="button" class="story-step" data-time="12"><small>00:12</small>4. Guidance</button>
+          <button type="button" class="story-step" data-time="19"><small>00:19</small>5. Evolved answer</button>
+        </div>
+        <button type="button" class="story-replay" id="story-replay">↻ Replay</button>
+      </div>
+    </section>
+    </div>
+
+    <section class="section section-tint" id="method" aria-label="SpatialDarwin framework">
+      <div class="wrap">
+        <div class="section-label"><span>01</span> SpatialDarwin framework</div>
+        <h2 class="alt-section-title">Evolve the harness.<br><span>Keep the policy fixed.</span></h2>
+        <figure class="framework-graphic" aria-label="SpatialDarwin: an editable harness guides a frozen policy, a coding agent revises the harness using training evidence, and validation selects a fixed system for testing">
+          <div class="framework-map">
+            <section class="framework-phase framework-phase-policy">
+              <h3><span>(a)</span> Policy + harness</h3>
+              <div class="framework-stack">
+                <div class="framework-cell framework-cell-editable">
+                  <small>Start</small>
+                  <strong>Minimal scaffold <i>h<sub>0</sub></i></strong>
+                  <p>Generic prompt plus the starting tools and code allowed in this setting.</p>
+                </div>
+                <div class="framework-cell framework-cell-editable">
+                  <small>Evolves</small>
+                  <strong>Editable harness <i>h<sub>t</sub></i></strong>
+                  <p>Reusable spatial procedures: prompts, tools, workflows.</p>
+                </div>
+                <div class="framework-cell framework-cell-fixed">
+                  <small>Guided by the harness</small>
+                  <strong><span class="framework-snowflake" aria-hidden="true">❄</span> Frozen policy <i>π<sub>θ</sub></i></strong>
+                  <p>Model weights unchanged.</p>
+                </div>
+              </div>
+            </section>
+            <section class="framework-phase framework-phase-evolution">
+              <h3><span>(b)</span> Training-only evolution</h3>
+              <div class="framework-loop">
+                <div class="framework-cell framework-cell-train">
+                  <small>Input</small>
+                  <strong>Train set · 100</strong>
+                  <p>Questions + images</p>
+                </div>
+                <div class="framework-cell framework-cell-current framework-cell-editable">
+                  <small>Current version</small>
+                  <strong>Harness <i>h<sub>t</sub></i></strong>
+                </div>
+                <div class="framework-cell framework-cell-policy-runtime framework-cell-fixed">
+                  <small>Execute under <i>h<sub>t</sub></i></small>
+                  <strong><span class="framework-snowflake" aria-hidden="true">❄</span> Frozen policy <i>π<sub>θ</sub></i></strong>
+                </div>
+                <div class="framework-cell framework-cell-evolver">
+                  <small>Revise harness ↑</small>
+                  <strong>Coding-agent evolver</strong>
+                  <p>Inspect evidence. Edit reusable procedures.</p>
+                </div>
+                <div class="framework-cell framework-cell-pass">
+                  <small>Run the train set once</small>
+                  <strong>One full train pass</strong>
+                  <p>All outputs + traces, successful and unsuccessful.</p>
+                </div>
+                <div class="framework-cell framework-cell-workspace">
+                  <small>Evidence → evolver</small>
+                  <strong>Evolution workspace</strong>
+                  <p>Gold answers, recorded reasoning, harness versions, edits, and execution outcomes.</p>
+                </div>
+              </div>
+              <p class="framework-cycle">↶ Repeat with <i>h<sub>t+1</sub></i>; retain every trace.</p>
+            </section>
+            <section class="framework-phase framework-phase-selection">
+              <h3><span>(c)</span> Held-out selection + test</h3>
+              <p class="framework-export">Export versions →</p>
+              <div class="framework-stack">
+                <div class="framework-cell framework-cell-editable">
+                  <small>From evolution</small>
+                  <strong>Harness candidates <i>{h<sub>t</sub>}</i></strong>
+                </div>
+                <div class="framework-cell framework-cell-heldout">
+                  <small>Held out · 200</small>
+                  <strong>Validation set</strong>
+                  <p>Select the best harness <i>h<sup>*</sup></i>.</p>
+                </div>
+                <div class="framework-cell framework-cell-fixed">
+                  <small>Fix the pair</small>
+                  <strong><span class="framework-snowflake" aria-hidden="true">❄</span> Final system</strong>
+                  <p>Frozen policy <i>π<sub>θ</sub></i> + selected harness <i>h<sup>*</sup></i>.</p>
+                </div>
+                <div class="framework-cell framework-cell-heldout">
+                  <small>Held out · 700</small>
+                  <strong>Test set</strong>
+                  <p>Evaluate the fixed pair.</p>
+                </div>
+              </div>
+              <p class="framework-boundary">No held-out feedback to the evolver.</p>
+            </section>
+          </div>
+          <figcaption class="framework-legend"><span><i class="framework-key-editable"></i> Editable harness</span><span><i class="framework-key-fixed"></i> Fixed component</span><span><i class="framework-key-heldout"></i> Held-out data</span></figcaption>
+        </figure>
+        <div class="framework-settings" id="settings" aria-labelledby="settings-title">
+          <div class="section-heading settings-heading"><div><h2 id="settings-title">Harness evolution settings</h2><p>Three settings vary the editable harness components and the capabilities exposed to the policy.</p></div></div>
+          <div class="settings">
+            <article>
+              <span class="settings-number">01</span>
+              <h3>Prompt-alone</h3>
+              <p>The policy answers each question with one VLM call, without tools or code execution. The evolver edits only the prompt.</p>
+              <p class="settings-test"><strong>Tests</strong> whether evolving prompt guidance alone improves spatial reasoning.</p>
+            </article>
+            <article>
+              <span class="settings-number">02</span>
+              <h3>Prompt-and-tools</h3>
+              <p>The seed provides starter tools <code>reconstruct</code>, <code>segment</code>, and <code>lift_to_3d</code>. The evolver may revise prompts, workflows, and the tool surface, including adding tools, but the policy has no general-purpose code execution.</p>
+              <p class="settings-test"><strong>Tests</strong> whether evolution improves how the policy acquires and processes spatial evidence through tools.</p>
+            </article>
+            <article>
+              <span class="settings-number">03</span>
+              <h3>Prompt + tools + code</h3>
+              <p>The seed adds Python code execution to the same starter tools. The evolver may jointly revise prompts, tools, and executable workflows that combine perception with code-based computation.</p>
+              <p class="settings-test"><strong>Tests</strong> whether evolution can leverage both tool-based perception and code-based reasoning to enhance spatial understanding.</p>
+            </article>
+          </div>
+          <p class="fineprint">Main configuration: GPT-5.6 Sol as both evolver and policy; 10 iterations and three independent evolutions, selecting each run’s highest-validation-accuracy harness. Each evolved harness is compared with its fixed, unevolved seed under the same policy, settings, and starting tool and code access, so gains measure harness evolution beyond simply enabling those capabilities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="results" aria-labelledby="results-title">
+      <div class="section-label"><span>02</span> Main findings</div>
+      <h2 class="alt-section-title" id="results-title">Accurate. Efficient.<br><span>Transferable.</span></h2>
+      <ol class="main-findings">
+        <li>
+          <h3>Evolution improves performance in every harness setting.</h3>
+          <p>Validation-selected harnesses outperform their corresponding seeds on the 700-question MMSI-Bench test split.</p>
+          <figure class="gain-plot gain-plot-main" aria-label="MMSI-Bench test accuracy: seed versus evolved harness across three settings">
+            <figcaption class="plot-caption"><strong>MMSI-Bench test accuracy (%)</strong><span class="plot-legend"><span>Seed</span><span>Evolved</span></span></figcaption>
+            <div class="plot-scroll"><div class="plot-body">
+              <div class="plot-axis" aria-hidden="true"><span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+              <div class="plot-field">
+                <div class="plot-group" style="--seed:52.95%;--evolved:60.62%">
+                  <div class="plot-column plot-column-seed"><span class="plot-value">52.95</span><span class="plot-bar"></span></div>
+                  <div class="plot-column plot-column-evolved"><span class="plot-value">60.62</span><span class="plot-bar"></span></div>
+                  <span class="plot-name">Prompt alone<span class="plot-gain">+7.67 pp</span></span>
+                </div>
+                <div class="plot-group" style="--seed:62.24%;--evolved:66.43%">
+                  <div class="plot-column plot-column-seed"><span class="plot-value">62.24</span><span class="plot-bar"></span></div>
+                  <div class="plot-column plot-column-evolved"><span class="plot-value">66.43</span><span class="plot-bar"></span></div>
+                  <span class="plot-name">Prompt + tools<span class="plot-gain">+4.19 pp</span></span>
+                </div>
+                <div class="plot-group" style="--seed:63.43%;--evolved:69.29%">
+                  <div class="plot-column plot-column-seed"><span class="plot-value">63.43</span><span class="plot-bar"></span></div>
+                  <div class="plot-column plot-column-evolved"><span class="plot-value">69.29</span><span class="plot-bar"></span></div>
+                  <span class="plot-name">Prompt + tools + code<span class="plot-gain">+5.86 pp</span></span>
+                </div>
+              </div>
+            </div></div>
+          </figure>
+          <p class="fineprint">Seed scores average three passes of the minimal seed harness, while evolved scores average three independently evolved, validation-selected harnesses.</p>
+        </li>
+        <li>
+          <h3>Evolution yields accurate and efficient harnesses.</h3>
+          <div class="finding-cost-layout">
+            <div class="result-explainer">
+              <p>The evolved harnesses outperform <a href="https://arxiv.org/abs/2606.08952" target="_blank" rel="noopener">AlloSpatial</a>, <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Chen_Geometrically-Constrained_Agent_for_Spatial_Reasoning_CVPR_2026_paper.html" target="_blank" rel="noopener">GCA</a>, and <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/c4ff64d68ba491b9048f00d25690d363-Abstract-Conference.html" target="_blank" rel="noopener">MSSR</a>, and come within 1.3 percentage points of <a href="https://arxiv.org/abs/2606.13673" target="_blank" rel="noopener">SpatialClaw</a>.</p>
+              <div class="cost-comparison" role="group" aria-label="MMSI test comparison: SpatialDarwin versus SpatialClaw">
+                <p class="cost-comparison-label"><strong>SpatialDarwin</strong> vs. SpatialClaw</p>
+                <dl>
+                  <div><dt>Test accuracy</dt><dd><strong>69.3%</strong><span>vs. 70.6%</span></dd></div>
+                  <div><dt>Tokens / question</dt><dd><strong>27k</strong><span>vs. 338k</span></dd></div>
+                  <div><dt>Calls / question</dt><dd><strong>2.8</strong><span>vs. 17.0</span></dd></div>
+                </dl>
+              </div>
+              <p>More than 12× fewer inference tokens per question recover the one-time evolution cost relative to SpatialClaw after roughly 300 questions.</p>
+              <div class="result-sampling"><strong>Sampling more does not substitute for evolution.</strong><p>Running the unchanged seed 16 times and taking a majority vote reaches 66.86% using about 309k tokens per question. Evolved harnesses are 2.43 percentage points more accurate with about 11.3× fewer tokens.</p></div>
+            </div>
+            <figure class="paper-figure cost-figure">
+              <a href="assets/fig1-inference-cost.webp" target="_blank" rel="noopener" aria-label="Open the inference-cost chart at full resolution">
+                <img src="assets/fig1-inference-cost.webp" width="925" height="930" alt="MMSI test accuracy versus inference tokens per question on a log scale: SpatialDarwin averages 69.29% near 27 thousand tokens, compared with SpatialClaw at 70.57% near 338 thousand tokens. A purple seed test-time-compute curve reaches about 67% near 300 thousand tokens." loading="lazy">
+              </a>
+            </figure>
+          </div>
+        </li>
+        <li id="transfer">
+          <h3 id="transfer-title">Evolved harnesses transfer to unseen benchmarks and policies.</h3>
+          <p>The highest-validation-scoring harness transfers unchanged, without target-specific evolution or selection.</p>
+          <div class="transfer-plots">
+            <figure class="gain-plot gain-plot-transfer" aria-label="Zero-shot transfer accuracy across five unseen spatial benchmarks">
+              <figcaption class="plot-caption"><strong>Unseen benchmarks · accuracy (%)</strong><span class="plot-legend"><span>Seed</span><span>Transferred</span></span></figcaption>
+              <div class="plot-scroll"><div class="plot-body">
+                <div class="plot-axis" aria-hidden="true"><span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+                <div class="plot-field">
+                  <div class="plot-group" style="--seed:83.43%;--evolved:86.95%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">83.43</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">86.95</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">MindCube Tiny<span class="plot-gain">+3.52 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:77.17%;--evolved:87.53%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">77.17</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">87.53</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">BLINK<span class="plot-gain">+10.36 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:65.25%;--evolved:69.50%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">65.25</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">69.50</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">ERQA<span class="plot-gain">+4.25 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:83.50%;--evolved:93.75%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">83.50</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">93.75</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">CV-Bench 3D<span class="plot-gain">+10.25 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:60.92%;--evolved:63.29%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">60.92</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">63.29</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">SPAR-Bench-Tiny<span class="plot-gain">+2.37 pp</span></span>
+                  </div>
+                </div>
+              </div></div>
+              <p class="plot-swipe">Swipe to see all five benchmarks →</p>
+            </figure>
+            <figure class="gain-plot gain-plot-transfer" aria-label="Transfer to five unseen policy models on the MMSI-Bench test split">
+              <figcaption class="plot-caption"><strong>Unseen policies · MMSI accuracy (%)</strong><span class="plot-legend"><span>Own seed</span><span>Transferred</span></span></figcaption>
+              <div class="plot-scroll"><div class="plot-body">
+                <div class="plot-axis" aria-hidden="true"><span>100</span><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+                <div class="plot-field">
+                  <div class="plot-group" style="--seed:50.14%;--evolved:52.71%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">50.14</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">52.71</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">Claude Haiku 5.5<span class="plot-gain">+2.57 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:64.86%;--evolved:68.29%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">64.86</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">68.29</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">Claude Opus 5.5<span class="plot-gain">+3.43 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:42.00%;--evolved:58.14%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">42.00</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">58.14</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">GPT-5.6 Luna<span class="plot-gain">+16.14 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:45.29%;--evolved:55.71%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">45.29</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">55.71</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">GPT-5.6 Terra<span class="plot-gain">+10.43 pp</span></span>
+                  </div>
+                  <div class="plot-group" style="--seed:72.43%;--evolved:84.43%">
+                    <div class="plot-column plot-column-seed"><span class="plot-value">72.43</span><span class="plot-bar"></span></div>
+                    <div class="plot-column plot-column-evolved"><span class="plot-value">84.43</span><span class="plot-bar"></span></div>
+                    <span class="plot-name">GPT-6 Astra<span class="plot-gain">+12.00 pp</span></span>
+                  </div>
+                </div>
+              </div></div>
+              <p class="plot-swipe">Swipe to see all five policies →</p>
+            </figure>
+          </div>
+          <p class="fineprint">Gains are percentage points over each target's corresponding seed.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section section-tint" id="analysis" aria-labelledby="analysis-title">
+      <div class="wrap">
+        <div class="section-label"><span>03</span> Analysis</div>
+        <div class="section-heading"><div><h2 id="analysis-title">What does evolution discover?</h2><p>Across runs, evolved harnesses converge on spatial reasoning strategies, while evolved tools echo classical vision.</p></div></div>
+        <div class="analysis-figures">
+          <figure class="analysis-figure" aria-labelledby="strategies-figure-title">
+            <div class="analysis-figure-heading"><h3 id="strategies-figure-title">Evolved spatial reasoning strategies</h3><p>Select a bubble to learn more.</p></div>
+            <ul class="strategy-cluster" aria-label="Spatial reasoning strategies">
+              <li style="--x:19.072%;--y:14.603%;--size:27.866%;--bubble-fill:#cbb7e9">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="false" data-description="Call tools for an unresolved fact, not by default."><strong>Selective tool use</strong></button>
+              </li>
+              <li style="--x:51.127%;--y:24.342%;--size:37.848%;--bubble-fill:#a7cae8">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="false" data-description="Match distinctive landmarks or build a shared map."><strong>Landmarks / topology</strong></button>
+              </li>
+              <li style="--x:84.090%;--y:14.070%;--size:29.946%;--bubble-fill:#f4c3a9">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="false" data-description="Treat estimated poses, depth, and masks as fallible."><strong>Tool-evidence checks</strong></button>
+              </li>
+              <li style="--x:18.716%;--y:46.062%;--size:37.432%;--bubble-fill:#e8d58a">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="false" data-description="Transfer scale defensibly or recognize underdetermination."><strong>Scale / observability</strong></button>
+              </li>
+              <li style="--x:50.186%;--y:55.595%;--size:27.034%;--bubble-fill:#eeb4d1">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="false" data-description="Test another explanation or falsify an answer option."><strong>Alternative hypotheses</strong></button>
+              </li>
+              <li style="--x:81.492%;--y:46.220%;--size:37.016%;--bubble-fill:#a9d8db">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="false" data-description="Define exact endpoints or the complete requested outline."><strong>Endpoints / outline</strong></button>
+              </li>
+              <li style="--x:30.015%;--y:81.436%;--size:39.512%;--bubble-fill:#b8c2ee">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="true" data-description="Distinguish camera, object, and articulated-part motion."><strong>Motion separation</strong></button>
+              </li>
+              <li style="--x:70.358%;--y:81.436%;--size:39.512%;--bubble-fill:#e5bfab">
+                <button type="button" class="strategy-bubble" aria-controls="strategy-detail" aria-pressed="false" data-description="Fix the ordered reference–target relation and relevant axes."><strong>Reference and frame</strong></button>
+              </li>
+            </ul>
+            <div class="strategy-detail" id="strategy-detail" aria-live="polite">
+              <p class="strategy-detail-heading">Selected strategy</p>
+              <h4>Motion separation</h4>
+              <p class="strategy-detail-description">Distinguish camera, object, and articulated-part motion.</p>
+            </div>
+            <figcaption>Bubble size reflects how often each strategy appears during evolution.</figcaption>
+          </figure>
+          <figure class="analysis-figure" aria-labelledby="tools-figure-title">
+            <div class="analysis-figure-heading"><h3 id="tools-figure-title">Evolved tools echo classical vision</h3><p>28 new tools were defined across audited runs; these 19 were retained in selected harnesses. Select a family to explore them.</p></div>
+            <div class="tool-orbit" role="group" aria-label="Retained evolved tool families">
+              <button type="button" class="tool-family" style="--x:51.458%;--y:16.364%;--size:30%;--bubble-fill:#b9d1f2" aria-controls="tool-correspondence" aria-pressed="true"><strong>Correspondence</strong><span>3 tools</span></button>
+              <button type="button" class="tool-family" style="--x:28.125%;--y:50%;--size:45.417%;--bubble-fill:#f0c4aa" aria-controls="tool-motion" aria-pressed="false"><strong>Motion</strong><span>7 tools</span></button>
+              <button type="button" class="tool-family" style="--x:74.583%;--y:50%;--size:42.083%;--bubble-fill:#add9da" aria-controls="tool-geometry" aria-pressed="false"><strong>Geometry &amp; layout</strong><span>6 tools</span></button>
+              <button type="button" class="tool-family" style="--x:51.458%;--y:83.636%;--size:30%;--bubble-fill:#d8c6e7" aria-controls="tool-inspection" aria-pressed="false"><strong>Inspection</strong><span>3 tools</span></button>
+            </div>
+            <div class="tool-details" aria-live="polite">
+              <section class="tool-detail" id="tool-correspondence" aria-label="Correspondence tools">
+                <div class="tool-detail-heading"><h4>Correspondence</h4><span>3 retained tools</span></div>
+                <ul class="tool-detail-list">
+                  <li><strong>match features</strong><span>SIFT across large view changes</span></li>
+                  <li><strong>analyze frame correspondences</strong><span>Robust frame matching and flow</span></li>
+                  <li><strong>match views</strong><span>Matching and pose diagnostics</span></li>
+                </ul>
+                <p class="tool-parallels"><strong>Classical parallels</strong> SIFT, ORB, RANSAC, two-view geometry.</p>
+              </section>
+              <section class="tool-detail" id="tool-motion" aria-label="Motion tools" hidden>
+                <div class="tool-detail-heading"><h4>Motion</h4><span>7 retained tools</span></div>
+                <ul class="tool-detail-list">
+                  <li><strong>motion flow</strong><span>Checked flow and object residuals</span></li>
+                  <li><strong>analyze motion</strong><span>Guarded background / target flow</span></li>
+                  <li><strong>motion correspondences</strong><span>Flow, expansion, and region tracks</span></li>
+                  <li><strong>analyze frame motion</strong><span>Background-compensated feature motion</span></li>
+                  <li><strong>camera motion</strong><span>Reconstructed camera motion</span></li>
+                  <li><strong>camera turns</strong><span>Chained rotations; parallax</span></li>
+                  <li><strong>estimate camera motion</strong><span>CPU turn / translation diagnostics</span></li>
+                </ul>
+                <p class="tool-parallels"><strong>Classical parallels</strong> Lucas–Kanade flow, SIFT / RootSIFT, RANSAC, epipolar geometry, homography compensation.</p>
+              </section>
+              <section class="tool-detail" id="tool-geometry" aria-label="Geometry and layout tools" hidden>
+                <div class="tool-detail-heading"><h4>Geometry &amp; layout</h4><span>6 retained tools</span></div>
+                <ul class="tool-detail-list">
+                  <li><strong>localize objects in 3d</strong><span>Batch segmentation and shared 3D lift</span></li>
+                  <li><strong>spatial components</strong><span>Signed components in a supplied frame</span></li>
+                  <li><strong>horizontal relation</strong><span>3D bearing; no geometry verification</span></li>
+                  <li><strong>egocentric direction</strong><span>Deterministic observer-frame directions</span></li>
+                  <li><strong>measure segments</strong><span>Pixel lengths and within-image ratios</span></li>
+                  <li><strong>spatial layout</strong><span>Composite 3D scene layout</span></li>
+                </ul>
+                <p class="tool-parallels"><strong>Classical parallels</strong> Coordinate transforms, vector projection, 3D back-projection, projective measurement.</p>
+              </section>
+              <section class="tool-detail" id="tool-inspection" aria-label="Inspection tools" hidden>
+                <div class="tool-detail-heading"><h4>Inspection</h4><span>3 retained tools</span></div>
+                <ul class="tool-detail-list">
+                  <li><strong>crop zoom</strong><span>Magnified source pixels; no depth</span></li>
+                  <li><strong>inspect regions</strong><span>Labeled source-image crops</span></li>
+                  <li><strong>crop compare</strong><span>Labeled image / crop panels</span></li>
+                </ul>
+                <p class="tool-parallels"><strong>Classical parallels</strong> Image cropping, resampling, side-by-side comparison.</p>
+              </section>
+            </div>
+            <figcaption>Bubble size shows how many tools were retained in each family.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section action-section" id="in-action" aria-labelledby="action-title">
+      <div class="wrap">
+        <div class="section-label">Interactive case studies</div>
+        <div class="action-heading">
+          <div>
+            <h2 class="alt-section-title" id="action-title">SpatialDarwin <span>in action.</span></h2>
+            <p>Same frozen policy. Two harnesses. Different ways to reason about the same images.</p>
+          </div>
+        </div>
+        <div class="action-layout">
+          <div class="action-library">
+            <div class="action-panel-heading"><span>Pick an input</span><p>Scroll through examples. Drag a question into the workspace, or use its Load button.</p></div>
+            <div id="case-library" class="action-cards" role="region" aria-label="Scroll through input questions" tabindex="0"></div>
+            <noscript><p>Enable JavaScript to explore these interactive examples.</p></noscript>
+          </div>
+          <div class="action-demo" id="action-demo" data-harness="seed">
+            <div class="action-panel-heading"><span>Inspect the question</span><p>Original input views and answer options.</p></div>
+            <div class="action-dropzone" id="case-dropzone" aria-label="Question workspace; drop a question here">
+              <div id="case-input" class="action-input">
+                <p class="action-empty-title">Drop a question here</p>
+                <p>Or select <strong>Load example</strong> on any question card.</p>
+              </div>
+            </div>
+            <div class="action-runner">
+              <fieldset class="action-harnesses">
+                <legend>Choose a harness</legend>
+                <label><input type="radio" name="action-harness" value="seed" checked><span><strong>Seed harness</strong></span></label>
+                <label><input type="radio" name="action-harness" value="evolved"><span><strong>Evolved harness</strong></span></label>
+              </fieldset>
+              <div class="action-flow" aria-label="Question and images pass through the selected harness to the same frozen policy">
+                <span>Question + images</span><span class="action-flow-arrow" aria-hidden="true">→</span>
+                <span class="action-flow-harness">Seed harness</span><span class="action-flow-arrow" aria-hidden="true">→</span>
+                <span>Frozen policy</span>
+              </div>
+              <button type="button" class="action-run" id="action-run" disabled>Show recorded result <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="action-output" class="action-output" role="status" aria-live="polite" aria-atomic="true">
+              <p>Choose an example to inspect its seed or evolved outcome.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><div><strong>SpatialDarwin</strong><p>Harness Evolution for Spatial Reasoning</p><p>Shwetha Ram · Fabian Caba Heilbron · Pankaj Nathani<br>Adobe</p></div><div><a href="#top">Back to top ↑</a></div></div></footer>
+  <script>
+    const strategyButtons = document.querySelectorAll(".strategy-bubble");
+    const strategyDetail = document.getElementById("strategy-detail");
+    strategyButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        strategyButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        strategyDetail.querySelector("h4").textContent = button.querySelector("strong").textContent;
+        strategyDetail.querySelector(".strategy-detail-description").textContent = button.dataset.description;
+      });
+    });
+
+    const toolFamilies = document.querySelectorAll(".tool-family");
+    const toolDetails = document.querySelectorAll(".tool-detail");
+    toolFamilies.forEach((button) => {
+      button.addEventListener("click", () => {
+        toolFamilies.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        toolDetails.forEach((detail) => { detail.hidden = detail.id !== button.getAttribute("aria-controls"); });
+      });
+    });
+  </script>
+</body>
 </html>
