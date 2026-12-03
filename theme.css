@@ -65,7 +65,7 @@ a:hover { color: var(--accent-dark); }
   color: var(--muted);
   font-size: 11px;
   text-align: center;
-  cursor: not-allowed;
+  cursor: pointer;
 }
 .publication-link svg, .publication-link img { width: 20px; height: 20px; flex: none; }
 .publication-link:hover { color: var(--muted); }
