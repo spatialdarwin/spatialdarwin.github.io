@@ -65,11 +65,20 @@ a:hover { color: var(--accent-dark); }
   color: var(--muted);
   font-size: 11px;
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 .publication-link svg, .publication-link img { width: 20px; height: 20px; flex: none; }
-.publication-link:hover { color: var(--muted); }
+.publication-link:hover, .publication-link:focus-visible { color: var(--ink); background: #e8e8e8; border-color: #999; }
+.publication-link:active { background: #d8d8d8; border-color: #666; box-shadow: inset 0 1px 3px #0002; }
 .publication-note { margin: 9px 0 0; font-size: 11px; }
+.citation-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+.citation-heading h2 { margin: 0; font-size: 28px; }
+.copy-citation { padding: 8px 14px; border: 1px solid #c8c8c8; border-radius: 6px; background: white; color: var(--ink); font-size: 12px; font-weight: 650; cursor: pointer; }
+.copy-citation:hover, .copy-citation:focus-visible { background: #e8e8e8; border-color: #999; }
+.copy-citation:active { background: #d8d8d8; }
+.citation-code { max-width: 100%; margin: 0; padding: 24px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: white; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.citation-status { min-height: 1.5em; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
 .alt-hero-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 32px; }
 .alt-hero-links a {
   display: inline-flex;

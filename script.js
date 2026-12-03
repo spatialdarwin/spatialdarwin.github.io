@@ -3,6 +3,36 @@ const storySteps = Array.from(document.querySelectorAll(".story-step"));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canAutoplay = !reduceMotion && !navigator.connection?.saveData;
 
+const copyCitation = document.getElementById("copy-citation");
+if (copyCitation) {
+  copyCitation.hidden = false;
+  copyCitation.addEventListener("click", async () => {
+    const text = document.querySelector("#bibtex code").textContent.trim();
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = text;
+      field.style.cssText = "position:fixed;opacity:0";
+      document.body.append(field);
+      field.select();
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        copied = false;
+      } finally {
+        field.remove();
+        copyCitation.focus({ preventScroll: true });
+      }
+    }
+    document.getElementById("citation-status").textContent = copied
+      ? "BibTeX copied."
+      : "Copy unavailable. Select the citation text and copy it manually.";
+  });
+}
+
 const frameworkPhases = document.querySelectorAll(".framework-phase");
 if (!reduceMotion && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries) => {
