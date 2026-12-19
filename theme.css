@@ -48,6 +48,8 @@ a:hover { color: var(--accent-dark); }
 .paper-header h1 { margin-bottom: 30px; color: var(--brand); font-size: clamp(51px, 5.3vw, 80px); letter-spacing: -.065em; line-height: 1.02; }
 .paper-header h1 > span { max-width: 620px; margin: 20px 0 0; color: var(--ink); font-size: clamp(31px, 3.2vw, 45px); letter-spacing: -.045em; font-weight: 510; line-height: 1.17; }
 .authors { justify-content: flex-start; gap: 4px 18px; font-size: 14px; font-weight: 650; }
+.authors a { color: var(--comparison); text-decoration-thickness: 1px; transition: color .15s, text-decoration-thickness .15s; }
+.authors a:hover, .authors a:focus-visible { color: #174b6d; text-decoration-thickness: 3px; }
 .affiliations { margin-top: 5px; color: var(--muted); font-size: 12px; }
 .paper-summary { max-width: 570px; margin: 29px 0 0; color: #484848; font-size: 16px; line-height: 1.75; }
 .paper-summary strong { color: var(--ink); }
